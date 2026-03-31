@@ -1,0 +1,49 @@
+# API 服务配置
+server:
+  name: cert-manager-api
+  port: 8080
+# 应用配置
+app:
+  api:
+    enable: true
+    port: 8080
+  # 运行模式
+  mode: debug
+  # 证书配置
+  cert:
+    # 证书配置目录
+    folder: 'cert'
+    # hook 钩子, 在证书变更 (新增/自动续期/移除) 时触发
+    hook:
+      # hook 命令 (优先级从高到低，命令优先级高于脚本，先执行所有命令后才执行脚本)
+      command:
+        # 变更前执行命令
+        pre:
+          - 'systemctl stop nginx'
+        # 变更后执行命令
+        post:
+          - 'systemctl restart nginx'
+      # hook 脚本 (优先级从高到低，脚本需要有执行权限)
+      scripts:
+        # 变更前执行脚本
+        pre:
+          - 'a.sh'
+          - 'b.sh'
+        # 变更后执行脚本
+        post:
+          - 'c.sh'
+          - 'd.sh'
+  # 日志配置
+  log:
+    # 是否启用日志
+    enable: true
+    # 日志存放目录
+    folder: 'log'
+  # 通知配置
+  notice:
+    enable: false
+    type:
+      - email
+      - phone
+    email: abc@example.com
+    phone: xxx
